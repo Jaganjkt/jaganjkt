@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jagadeesan Siva | Oracle NetSuite Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #9b0c23;
+    --red-glow: rgba(200,16,46,0.18);
+    --bg: #09090f;
+    --bg2: #101020;
+    --bg3: #13131f;
+    --surface: #181828;
+    --border: rgba(200,16,46,0.18);
+    --text: #f0f0f5;
+    --muted: #888899;
+    --accent: #ff6b35;
+    --oracle: #C8102E;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ───── NOISE OVERLAY ───── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ───── SCROLLBAR ───── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 4px; }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4vw;
+    background: rgba(9,9,15,0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none; color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--red); color: #fff !important;
+    padding: 0.45rem 1.1rem; border-radius: 4px;
+    font-weight: 600 !important; color: #fff !important;
+  }
+  .nav-cta:hover { background: var(--red-dark) !important; color: #fff !important; }
+
+  /* ───── HERO ───── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 4vw 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,16,46,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,16,46,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,16,46,0.22) 0%, transparent 70%);
+    top: -100px; right: -100px; pointer-events: none;
+    animation: pulse 5s ease-in-out infinite;
+  }
+  .hero-glow2 {
+    position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,107,53,0.10) 0%, transparent 70%);
+    bottom: 0; left: 10%; pointer-events: none;
+    animation: pulse 7s ease-in-out infinite reverse;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.12); opacity: 1; }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 1.2rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 30px; height: 2px; background: var(--red);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 800; line-height: 1.03;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    margin-bottom: 0.3rem;
+  }
+  .hero-name .line2 { color: var(--red); }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1rem, 2.2vw, 1.4rem);
+    font-weight: 600; color: var(--muted);
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    color: var(--muted); font-size: 1rem; line-height: 1.7;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.75rem; font-weight: 500; color: var(--muted);
+    background: rgba(200,16,46,0.05);
+    transition: all 0.2s;
+  }
+  .badge:hover { border-color: var(--red); color: var(--text); }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--red); color: #fff;
+    padding: 0.8rem 1.8rem; border-radius: 6px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: all 0.2s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--text);
+    padding: 0.8rem 1.8rem; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.12);
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+  .hero-contact-strip {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.83rem; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--red); }
+  .contact-item svg { color: var(--red); flex-shrink: 0; }
+
+  /* ───── STATS ───── */
+  #stats {
+    padding: 2.5rem 4vw;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    max-width: 1100px; margin: 0 auto;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.6rem; font-weight: 800;
+    color: var(--red); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted); margin-top: 0.3rem;
+  }
+
+  /* ───── SECTIONS ───── */
+  section { padding: 6rem 4vw; }
+  .section-label {
+    font-size: 0.73rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 1rem; line-height: 1.1;
+  }
+  .section-sub {
+    color: var(--muted); max-width: 540px; margin-bottom: 3.5rem;
+    font-size: 0.97rem;
+  }
+  .max-w { max-width: 1100px; margin: 0 auto; }
+
+  /* ───── EXPERTISE CARDS ───── */
+  #expertise { background: var(--bg2); }
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .exp-card {
+    background: var(--bg2);
+    padding: 2rem;
+    transition: background 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--red);
+    transition: width 0.35s ease;
+  }
+  .exp-card:hover { background: var(--surface); }
+  .exp-card:hover::after { width: 100%; }
+  .exp-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--red-glow); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem; font-size: 1.3rem;
+  }
+  .exp-card h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1rem; margin-bottom: 0.6rem;
+  }
+  .exp-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+  /* ───── SKILLS ───── */
+  #skills { background: var(--bg3); }
+  .skills-cols {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  @media(max-width:700px){ .skills-cols { grid-template-columns: 1fr; } }
+  .skill-group h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 1.2rem;
+  }
+  .skill-item { margin-bottom: 1.1rem; }
+  .skill-header { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem; }
+  .skill-bar { height: 4px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; background: linear-gradient(90deg, var(--red), var(--accent));
+    border-radius: 4px; width: 0;
+    transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    padding: 0.3rem 0.75rem; border-radius: 4px;
+    border: 1px solid var(--border);
+    font-size: 0.77rem; color: var(--muted);
+    background: rgba(200,16,46,0.05);
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--red); color: var(--text); }
+
+  /* ───── EXPERIENCE TIMELINE ───── */
+  #experience { background: var(--bg2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .tl-item { position: relative; padding-bottom: 3rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -2.4rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--red);
+    top: 5px;
+    box-shadow: 0 0 0 4px rgba(200,16,46,0.15);
+  }
+  .tl-period {
+    font-size: 0.73rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 0.3rem;
+  }
+  .tl-role {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem;
+    margin-bottom: 0.15rem;
+  }
+  .tl-company { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .tl-points { list-style: none; }
+  .tl-points li {
+    font-size: 0.87rem; color: var(--muted);
+    padding: 0.25rem 0; padding-left: 1rem; position: relative;
+  }
+  .tl-points li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--red); font-size: 0.7rem;
+  }
+
+  /* ───── MODULES ───── */
+  #modules { background: var(--bg3); }
+  .modules-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .module-card {
+    padding: 1.5rem;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface);
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--red-glow), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .module-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .module-card:hover::before { opacity: 1; }
+  .module-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+  .module-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; }
+  .module-card p { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+
+  /* ───── CERTIFICATION ───── */
+  #certification { background: var(--bg2); }
+  .cert-card {
+    display: flex; align-items: center; gap: 2rem;
+    padding: 2.5rem; border-radius: 14px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--surface), var(--bg2));
+    max-width: 700px;
+    position: relative; overflow: hidden;
+  }
+  .cert-card::after {
+    content: '';
+    position: absolute; top: -50%; right: -50%;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,16,46,0.12), transparent 70%);
+  }
+  .cert-badge {
+    width: 90px; height: 90px; flex-shrink: 0;
+    border-radius: 50%; background: var(--red-glow);
+    border: 2px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .cert-body h3 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; }
+  .cert-body p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+  .cert-body .cert-issuer {
+    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--red); margin-top: 0.6rem;
+  }
+
+  /* ───── CONTACT ───── */
+  #contact { background: var(--bg3); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  @media(max-width:700px){ .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+    text-decoration: none; color: var(--text);
+    transition: all 0.22s;
+  }
+  .contact-link:hover { border-color: var(--red); transform: translateX(4px); }
+  .contact-link-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--red-glow); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem; color: var(--red);
+  }
+  .contact-link-body strong { font-size: 0.87rem; display: block; }
+  .contact-link-body span { font-size: 0.8rem; color: var(--muted); }
+
+  /* ───── FOOTER ───── */
+  footer {
+    padding: 2rem 4vw;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem; color: var(--muted);
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ───── ANIMATIONS ───── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 4vw; }
+    .nav-links { display: none; }
+    #hero { padding: 6rem 4vw 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JS<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="fade-in">
+    <div class="hero-eyebrow">Oracle NetSuite Specialist</div>
+    <h1 class="hero-name">
+      Jagadeesan<br/>
+      <span class="line2">Siva</span>
+    </h1>
+    <div class="hero-title">NetSuite Developer / Administrator &nbsp;·&nbsp; Tallinn, Estonia</div>
+    <p class="hero-desc">
+      10+ years in IT, with over 8 years specializing in NetSuite customization, 
+      integration, and SuiteCloud development. Certified SuiteFoundation professional 
+      delivering enterprise ERP solutions across Order-to-Cash, Procure-to-Pay, and beyond.
+    </p>
+    <div class="hero-badges">
+      <span class="badge"><span class="dot"></span>SuiteScript</span>
+      <span class="badge"><span class="dot"></span>SuiteTalk</span>
+      <span class="badge"><span class="dot"></span>SuiteFlow</span>
+      <span class="badge"><span class="dot"></span>SuiteCloud</span>
+      <span class="badge"><span class="dot"></span>RESTlets</span>
+      <span class="badge"><span class="dot"></span>SuiteAnalytics</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 13.81a19.79 19.79 0 01-3.07-8.67A2 2 0 011.95 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 17.92z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Get In Touch
+      </a>
+      <a href="https://www.linkedin.com/in/jaganjkt" target="_blank" class="btn-outline">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+    <div class="hero-contact-strip">
+      <a href="mailto:Jagan.jkt@gmail.com" class="contact-item">
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke-width="2"/></svg>
+        Jagan.jkt@gmail.com
+      </a>
+      <a href="tel:+37253092533" class="contact-item">
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 13.81a19.79 19.79 0 01-3.07-8.67A2 2 0 011.95 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 17.92z" stroke-width="2" stroke-linecap="round"/></svg>
+        +372 53092533
+      </a>
+      <span class="contact-item">
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke-width="2"/></svg>
+        Tallinn, Estonia 10145
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid fade-in">
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years in IT Industry</div>
+    </div>
+    <div>
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Years NetSuite Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">6</div>
+      <div class="stat-label">SuiteCloud Platforms</div>
+    </div>
+    <div>
+      <div class="stat-num">1</div>
+      <div class="stat-label">Oracle Certification</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="max-w">
+    <div class="section-label fade-in">What I Do</div>
+    <h2 class="section-title fade-in">Core Expertise</h2>
+    <p class="section-sub fade-in">Deep specialization across the full NetSuite SuiteCloud ecosystem — from development to deployment.</p>
+    <div class="expertise-grid fade-in">
+      <div class="exp-card">
+        <div class="exp-icon">⚙️</div>
+        <h3>SuiteScript Development</h3>
+        <p>User Event, Client, Scheduled, Map/Reduce, Workflow Action, and RESTlet scripts for complex business automation.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🔄</div>
+        <h3>SuiteFlow / Workflow Manager</h3>
+        <p>Designing and implementing workflow automation for multi-step business processes without code where possible.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🔌</div>
+        <h3>SuiteTalk Integration</h3>
+        <p>Web services integrations using SOAP and REST APIs to connect NetSuite with third-party systems seamlessly.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🧩</div>
+        <h3>Customization & Configuration</h3>
+        <p>Transaction forms, custom fields, records, lists, and saved searches tailored to exact business needs.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📦</div>
+        <h3>Bundle Management</h3>
+        <p>Creating and managing bundles for controlled migration across Sandbox, UAT, and Production environments.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📄</div>
+        <h3>Technical Documentation</h3>
+        <p>Comprehensive requirements docs, workflow diagrams, data flow maps, and end-user training materials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="max-w">
+    <div class="section-label fade-in">Technical Proficiency</div>
+    <h2 class="section-title fade-in">Skills</h2>
+    <p class="section-sub fade-in">A well-rounded technical toolkit built through years of real-world NetSuite implementations.</p>
+    <div class="skills-cols fade-in">
+      <div class="skill-group">
+        <h3>SuiteCloud Proficiency</h3>
+        <div class="skill-item">
+          <div class="skill-header"><span>SuiteScript 2.x</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>SuiteFlow (Workflow)</span><span>92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>SuiteTalk / REST API</span><span>88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>Suitelets</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>SuiteAnalytics</span><span>85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Platforms &amp; Technologies</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">RESTlets</span>
+          <span class="skill-tag">SOAP/WSDL</span>
+          <span class="skill-tag">XML/JSON</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">Oracle NetSuite</span>
+          <span class="skill-tag">SuiteCommerce</span>
+          <span class="skill-tag">NetSuite ERP</span>
+          <span class="skill-tag">Data Migration</span>
+          <span class="skill-tag">UAT/QA</span>
+          <span class="skill-tag">Agile</span>
+          <span class="skill-tag">Bundle Deployment</span>
+          <span class="skill-tag">Business Analysis</span>
+          <span class="skill-tag">Technical Design</span>
+          <span class="skill-tag">Stakeholder Training</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="max-w">
+    <div class="section-label fade-in">Career History</div>
+    <h2 class="section-title fade-in">Experience</h2>
+    <p class="section-sub fade-in">8+ years delivering NetSuite solutions across various industries and global organizations.</p>
+    <div class="timeline fade-in">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Current Role</div>
+        <div class="tl-role">Oracle NetSuite Developer / Administrator</div>
+        <div class="tl-company">Based in Tallinn, Estonia</div>
+        <ul class="tl-points">
+          <li>Lead NetSuite customization projects using SuiteScript, SuiteFlow, and SuiteTalk</li>
+          <li>Design and implement Order to Cash, Procure to Pay, and Record to Report workflows</li>
+          <li>Translate business requirements into technical design documents and system configurations</li>
+          <li>Create and manage environment bundles for controlled sandbox-to-production deployments</li>
+          <li>Provide training and comprehensive documentation to business stakeholders</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">8+ Years Total</div>
+        <div class="tl-role">NetSuite SuiteCloud Developer</div>
+        <div class="tl-company">Multiple Enterprise Engagements</div>
+        <ul class="tl-points">
+          <li>Developed User Event, Client, Scheduled, Map/Reduce, and RESTlet scripts</li>
+          <li>Implemented SuiteFlow-based workflow automation reducing manual effort significantly</li>
+          <li>Customized transaction forms, fields, custom records, and lists per business needs</li>
+          <li>Conducted data mapping, testing, and cutover planning for go-live phases</li>
+          <li>Built robust integrations connecting NetSuite to external systems via SuiteTalk APIs</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="max-w">
+    <div class="section-label fade-in">NetSuite Coverage</div>
+    <h2 class="section-title fade-in">Modules Implemented</h2>
+    <p class="section-sub fade-in">End-to-end implementation experience across all major NetSuite business process areas.</p>
+    <div class="modules-grid fade-in">
+      <div class="module-card">
+        <div class="module-icon">💰</div>
+        <h3>Order to Cash</h3>
+        <p>Sales orders, invoicing, AR, and revenue recognition</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🏗️</div>
+        <h3>Design to Build</h3>
+        <p>Product design, manufacturing, and assembly workflows</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">🛒</div>
+        <h3>Procure to Pay</h3>
+        <p>Purchase orders, vendor management, and AP automation</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">📊</div>
+        <h3>Record to Report</h3>
+        <p>General ledger, financial close, and reporting</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">📈</div>
+        <h3>Analytics &amp; Dashboards</h3>
+        <p>KPI dashboards, saved searches, and SuiteAnalytics</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon">👥</div>
+        <h3>CRM</h3>
+        <p>Customer management, cases, and support workflows</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section id="certification" style="padding: 4rem 4vw;">
+  <div class="max-w">
+    <div class="section-label fade-in">Credentials</div>
+    <h2 class="section-title fade-in">Education &amp; Certification</h2>
+    <div class="cert-card fade-in">
+      <div class="cert-badge">🏆</div>
+      <div class="cert-body">
+        <h3>Certified NetSuite SuiteFoundation</h3>
+        <p>Demonstrated foundational knowledge and competency across the NetSuite platform, covering core ERP, CRM, and SuiteCloud capabilities.</p>
+        <div class="cert-issuer">Oracle NetSuite · Oracle Corporation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="section-label fade-in">Let's Connect</div>
+    <h2 class="section-title fade-in">Get In Touch</h2>
+    <p class="section-sub fade-in">Open to new opportunities, collaborations, and NetSuite consulting engagements worldwide.</p>
+    <div class="contact-grid fade-in">
+      <div class="contact-links">
+        <a href="mailto:Jagan.jkt@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div class="contact-link-body">
+            <strong>Email</strong>
+            <span>Jagan.jkt@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+37253092533" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          <div class="contact-link-body">
+            <strong>Phone (Estonia)</strong>
+            <span>+372 53092533</span>
+          </div>
+        </a>
+        <a href="tel:+919043073003" class="contact-link">
+          <div class="contact-link-icon">💬</div>
+          <div class="contact-link-body">
+            <strong>WhatsApp</strong>
+            <span>+91 9043073003</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/jaganjkt" target="_blank" class="contact-link">
+          <div class="contact-link-icon">🔗</div>
+          <div class="contact-link-body">
+            <strong>LinkedIn</strong>
+            <span>linkedin.com/in/jaganjkt</span>
+          </div>
+        </a>
+        <a href="#" class="contact-link" style="pointer-events:none; opacity:0.5;">
+          <div class="contact-link-icon">📍</div>
+          <div class="contact-link-body">
+            <strong>Location</strong>
+            <span>Tallinn, Estonia 10145</span>
+          </div>
+        </a>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center; gap:1.5rem;">
+        <div style="padding:2rem; border:1px solid var(--border); border-radius:12px; background:var(--surface);">
+          <div style="font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:800; margin-bottom:0.8rem;">Available for</div>
+          <div style="display:flex;flex-direction:column;gap:0.6rem; font-size:0.9rem; color:var(--muted);">
+            <span>✅ &nbsp;Full-time positions</span>
+            <span>✅ &nbsp;Contract / freelance projects</span>
+            <span>✅ &nbsp;Remote &amp; hybrid roles</span>
+            <span>✅ &nbsp;NetSuite implementation consulting</span>
+            <span>✅ &nbsp;Technical advisory</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Jagadeesan Siva · Oracle NetSuite Consultant</span>
+  <span>Tallinn, Estonia &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/jaganjkt" target="_blank" style="color:var(--red); text-decoration:none;">LinkedIn</a></span>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // animate skill bars
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Also check if skill bars already visible on load
+  document.querySelectorAll('.skill-fill').forEach(bar => {
+    const rect = bar.closest('.fade-in');
+    if(rect && rect.classList.contains('visible')) {
+      bar.style.width = bar.dataset.width + '%';
+    }
+  });
+</script>
+</body>
+</html>
